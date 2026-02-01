@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Travel Insurance - Home</title>
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+
+<section class="main">
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg py-3 desktop">
+  <div class="container">
+    <a class="navbar-brand" href="#">
+      <img src="assets/img/logo-6.png" width="140">
+    </a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse justify-content-end" id="navMenu">
+      <ul class="navbar-nav gap-4">
+        <li class="nav-item dropdown">
+         <a class="nav-link dropdown-toggle" href="#" id="travelToggle">Travel Insurance</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="#">Emergency Assistance</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="#">Customer Service</a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<nav  class="mobileNav navbar navbar-expand-lg py-3 shadow-sm">
+  <div class="container">
+
+    <a class="navbar-brand" href="#">
+      <img src="assets/img/logo-6.png" width="150">
+    </a>
+
+    <!-- MOBILE TOGGLER -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav w-100">
+
+        <!-- DESKTOP -->
+        <li class="nav-item d-none d-lg-block">
+          <a class="nav-link" href="#">Travel Insurance</a>
+        </li>
+
+        <!-- MOBILE DROPDOWN USING BOOTSTRAP COLLAPSE -->
+        <li class="nav-item d-lg-none">
+
+          <!-- BUTTON -->
+          <a class="nav-link d-flex justify-content-between align-items-center"
+             data-bs-toggle="collapse" href="#mobileTravelMenu"
+             role="button">
+            Travel Insurance
+            <span class="arrow rotate">&rsaquo;</span>
+          </a>
+
+          <!-- COLLAPSE MENU -->
+          <div class="collapse" id="mobileTravelMenu">
+            <ul class="list-unstyled ps-3 py-2 bg-white border rounded">
+              <li><a class="dropdown-link d-block py-1" href="#">Plans</a></li>
+              <li><a class="dropdown-link d-block py-1" href="#">Upgrades</a></li>
+              <li><a class="dropdown-link d-block py-1" href="#">Traveller Type</a></li>
+              <li><a class="dropdown-link d-block py-1" href="#">Trip Type</a></li>
+              <li><a class="dropdown-link d-block py-1" href="#">Benefits</a></li>
+            </ul>
+          </div>
+
+        </li>
+
+        <li class="nav-item"><a class="nav-link" href="#">Emergency Assistance</a></li>
+        <li class="nav-item"><a class="nav-link" href="#">Customer Service</a></li>
+
+      </ul>
+    </div>
+
+  </div>
+</nav>
+
+
+<!-- OVERLAY -->
+<div id="overlay" class="dropdown-overlay"></div>
+
+<!-- FULL WIDTH DROPDOWN -->
+<div id="travelDropdown" class="desktop fullwidth-dropdown shadow-sm">
+
+    <div class="container py-4">
+        <div class="row align-items-start">
+
+            <!-- Left -->
+            <div class="col-md-4 text-center border-end dropdown-col">
+                <img src="assets/img/image 1.png" class="img-fluid mb-3" style="max-width:200px;">
+            </div>
+
+            <!-- Middle -->
+            <div class="col-md-4 dropdown-col border-end px-4">
+                <h5 class="fw-bold mt-2">Travel Insurance</h5>
+                <p class="text-muted small mb-2">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+                <p class="text-muted small mb-2">Nam gravida tincidunt mi, in bibendum sapien pellentesque vitae.</p>
+                <p class="text-muted small mb-3">Vestibulum quis purus neque. Nam condimentum in lorem id facilisis.</p>
+                
+                <button class="btn btn-warning px-4">Get a Quote</button>
+            </div>
+
+            <!-- Right -->
+            <div class="col-md-4 dropdown-col px-4">
+                <p class="fw-semibold mb-3">Explore</p>
+
+                <a href="#" class="dropdown-link">Plans</a>
+                <a href="#" class="dropdown-link">Upgrades</a>
+                <a href="#" class="dropdown-link">Traveller Type</a>
+                <a href="#" class="dropdown-link">Trip Type</a>
+                <a href="#" class="dropdown-link">Benefits</a>
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+<!-- HERO SECTION -->
+<section class="hero-section d-flex align-items-center">
+  <div class="container d-flex justify-content-center">
+    <div class="text-center">
+      <p class="hero-subtitle">BREAKING THE LIMITS OF TRADITIONAL TRAVEL INSURANCE</p>
+      <h3 class="hero-title">Find the Right Plan for You</h3>
+
+      <div class="form-card p-4 mt-4">
+        <!-- Tabs -->
+        <ul class="nav nav-tabs mb-3" id="tripTab">
+          <li class="nav-item">
+            <button class="nav-link active" data-bs-toggle="tab">Single Trip</button>
+          </li>
+          <li class="nav-item">
+            <button class="nav-link">Multi Trip</button>
+          </li>
+        </ul>
+
+        <!-- FORM -->
+        <div class="text-start">
+          <label class="form-label">Where are you travelling?</label>
+          <div class="position-relative">
+              <input type="text" id="travelInput" class="form-control mb-2" placeholder="Type or choose your destinations">
+
+              <!-- Suggestion Box -->
+              <div id="suggestBox" class="list-group position-absolute w-100 shadow-sm" style="z-index: 1000; display:none;">
+              </div>
+          </div>
+
+          <!-- Chips Container -->
+          <div id="chipsContainer" class="d-flex flex-wrap gap-2 mt-2"></div>
+
+
+          <label class="form-label">When do you leave?</label>
+          <input type="text" class="form-control mb-3" placeholder="DD/MM/YYYY">
+
+          <label class="form-label">When do you return?</label>
+          <input type="text" class="form-control mb-3" placeholder="DD/MM/YYYY">
+
+          <label class="form-label">Current age of all Travellers?</label>
+
+          <div id="ageContainer">
+            <div class="d-flex gap-2 mb-2 age-row">
+                <input type="number" class="form-control" placeholder="0">
+                <button class="btn btn-warning addBtn">+</button>
+            </div>
+          </div>
+
+
+          <input type="text" class="form-control mb-3" placeholder="Promo Code">
+
+          <button class="btn btn-warning w-100 py-2">GET A QUOTE</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+// Desktop Mega Dropdown Toggle
+const toggleBtn = document.getElementById("travelToggle");
+const dropdown = document.getElementById("travelDropdown");
+const overlay = document.getElementById("overlay");
+
+// FUNCTION to close dropdown on mobile
+function closeDropdownOnSmallScreens() {
+    if (window.innerWidth < 576) {   // ONLY mobile, not tablet
+        dropdown.classList.remove("show");
+        overlay.classList.remove("show");
+    }
+}
+
+// RUN on page load
+closeDropdownOnSmallScreens();
+
+// RUN on resize
+window.addEventListener("resize", closeDropdownOnSmallScreens);
+
+
+// Desktop + Tablet dropdown toggle
+toggleBtn.addEventListener("click", function(e){
+    if (window.innerWidth < 576) return; // DISABLE ONLY FOR MOBILE
+    e.preventDefault();
+    dropdown.classList.toggle("show");
+    overlay.classList.toggle("show");
+});
+
+// Close on outside click
+document.addEventListener("click", function(e){
+    if (window.innerWidth < 576) return; // DISABLE ONLY FOR MOBILE
+
+    if (!dropdown.contains(e.target) && !toggleBtn.contains(e.target)) {
+        dropdown.classList.remove("show");
+        overlay.classList.remove("show");
+    }
+});
+
+
+const destinations = [
+    "Austria",
+    "Bali (Indonesia)",
+    "Canada",
+    "Dubai",
+    "Japan",
+    "Singapore"
+];
+
+let selected = [];
+
+const input = document.getElementById("travelInput");
+const suggestBox = document.getElementById("suggestBox");
+const chipsContainer = document.getElementById("chipsContainer");
+
+input.addEventListener("input", () => {
+    const value = input.value.toLowerCase();
+    suggestBox.innerHTML = "";
+    if (!value) {
+        suggestBox.style.display = "none";
+        return;
+    }
+
+    // Filter suggestions
+    const filtered = destinations.filter(item =>
+        item.toLowerCase().includes(value) && !selected.includes(item)
+    );
+
+    // Create suggestion list
+    filtered.forEach(item => {
+        const div = document.createElement("div");
+        div.classList.add("list-group-item", "list-group-item-action");
+        div.textContent = item;
+
+        div.onclick = () => {
+            addChip(item);
+            input.value = "";
+            suggestBox.style.display = "none";
+        };
+
+        suggestBox.appendChild(div);
+    });
+
+    suggestBox.style.display = filtered.length ? "block" : "none";
+});
+
+// Add chip
+function addChip(text) {
+    if (selected.includes(text)) return;
+    selected.push(text);
+
+    const chip = document.createElement("div");
+    chip.classList.add("chip");
+
+    chip.innerHTML = `
+        ${text} <span class="close-btn">&times;</span>
+    `;
+
+    chip.querySelector(".close-btn").onclick = () => {
+        chip.remove();
+        selected = selected.filter(i => i !== text);
+    };
+
+    chipsContainer.appendChild(chip);
+}
+
+// Close suggestion box when clicking outside
+document.addEventListener("click", function(e){
+    if (!input.contains(e.target)) {
+        suggestBox.style.display = "none";
+    }
+});
+
+const ageContainer = document.getElementById("ageContainer");
+
+ageContainer.addEventListener("click", function (e) {
+    if (e.target.classList.contains("addBtn")) {
+        
+        // Create new row
+        const row = document.createElement("div");
+        row.classList.add("d-flex", "gap-2", "mb-2", "age-row");
+
+        row.innerHTML = `
+            <input type="number" class="form-control" placeholder="0">
+            <button class="btn btn-danger removeBtn">×</button>
+        `;
+
+        ageContainer.appendChild(row);
+    }
+
+    // Remove age field
+    if (e.target.classList.contains("removeBtn")) {
+        e.target.closest(".age-row").remove();
+    }
+});
+
+</script>
+
+
+</body>
+</html>
